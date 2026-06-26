@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isis Vargas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --black: #111111;
+    --gray-line: #e0e0e0;
+    --gray-mid: #999;
+    --gray-text: #4a4a4a;
+    --nav-w: 190px;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html, body { height: 100%; background: var(--white); color: var(--black); font-family: var(--sans); font-weight: 300; }
+
+  .root { display: flex; height: 100vh; overflow: hidden; }
+
+  /* ── SIDEBAR ── */
+  aside {
+    width: var(--nav-w);
+    flex-shrink: 0;
+    border-right: 1px solid var(--gray-line);
+    display: flex;
+    flex-direction: column;
+    padding: 48px 28px 40px;
+    height: 100vh;
+  }
+
+  .site-name {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    margin-bottom: 48px;
+    color: var(--black);
+  }
+
+  nav { display: flex; flex-direction: column; gap: 2px; }
+
+  nav a {
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    text-decoration: none;
+    padding: 9px 0;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--black); }
+
+  nav a.active {
+    color: var(--black);
+  }
+
+  nav a.active::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 1px;
+    background: var(--black);
+  }
+
+  /* ── MAIN ── */
+  main { flex: 1; overflow: hidden; display: flex; }
+
+  .page { display: none; width: 100%; height: 100%; }
+  .page.visible { display: flex; }
+
+  /* ── INICIO ── */
+  #page-inicio {
+    align-items: center;
+    padding: 60px 8% 60px 7%;
+    overflow-y: auto;
+  }
+
+  .semblanza { max-width: 560px; }
+
+  .semblanza-nombre {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+
+  .semblanza-origen {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gray-mid);
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+
+  .semblanza p {
+    font-size: 13px;
+    line-height: 1.95;
+    color: var(--gray-text);
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  .semblanza p:last-child { margin-bottom: 0; }
+
+  /* ── LAYOUT PROYECTOS (imagen izq, texto der) ── */
+  .project-layout {
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    height: 100%;
+  }
+
+  .col-images {
+    width: 42%;
+    flex-shrink: 0;
+    border-right: 1px solid var(--gray-line);
+    overflow-y: auto;
+    padding: 48px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .img-block img,
+  .img-block .img-ph {
+    width: 100%;
+    display: block;
+  }
+
+  .img-block .img-ph {
+    background: #e0e0e0;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .img-ph span {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+
+  .col-text {
+    flex: 1;
+    overflow-y: auto;
+    padding: 48px 6% 48px 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .project-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+
+  .project-title {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3vw, 44px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .project-title em { font-style: italic; }
+
+  .project-year {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gray-mid);
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--gray-line);
+  }
+
+  .project-text p {
+    font-size: 13px;
+    line-height: 1.95;
+    color: var(--gray-text);
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  .project-text p:last-child { margin-bottom: 0; }
+
+  .collab-note {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gray-mid);
+    line-height: 1.7;
+  }
+
+  /* ── PORTAFOLIO Y CV ── */
+  #page-portafolio {
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    gap: 0;
+  }
+
+  .cv-top {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-shrink: 0;
+    padding: 14px 28px;
+    border-bottom: 1px solid var(--gray-line);
+  }
+
+  .cv-top-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+
+  .cv-download {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    border-bottom: 1px solid var(--black);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+
+  .cv-download:hover { opacity: 0.35; }
+
+  .pdf-viewer {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f5f5f5;
+  }
+
+  #pdf-canvas {
+    display: block;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+  }
+
+  .pdf-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+  }
+
+  .pdf-btn {
+    background: none;
+    border: 1px solid var(--gray-line);
+    color: var(--black);
+    font-size: 14px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    font-family: var(--sans);
+  }
+
+  .pdf-btn:hover { background: var(--gray-line); }
+
+  .pdf-page-info {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--gray-mid);
+  }
+
+  /* ── CONTACTO ── */
+  #page-contacto {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 8%;
+    overflow-y: auto;
+    gap: 32px;
+  }
+
+  .contacto-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 56px;
+  }
+
+  .contacto-firma img {
+    max-width: 220px;
+    display: block;
+  }
+
+  .contacto-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contacto-row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contacto-value {
+    font-size: 14px;
+    color: #1a55cc;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s;
+    font-weight: 300;
+  }
+
+  .contacto-value:hover { opacity: 0.6; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .root { flex-direction: column; height: auto; overflow: auto; }
+    main { overflow: visible; height: auto; }
+    .page { height: auto; min-height: 80vh; }
+    aside { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--gray-line); padding: 20px 20px 16px; }
+    .site-name { margin-bottom: 16px; font-size: 13px; }
+    nav { flex-direction: row; flex-wrap: wrap; gap: 0 14px; }
+    nav a { font-size: 10px; padding: 6px 0; }
+    nav a.active::before { display: none; }
+    .project-layout { flex-direction: column; }
+    .col-images { width: 100%; border-right: none; border-bottom: 1px solid var(--gray-line); padding: 32px 5%; }
+    .col-text { padding: 32px 5%; }
+    #page-portafolio { min-height: 100vh; }
+    .pdf-embed { min-height: 70vh; }
+    .contacto-inner { flex-direction: column; align-items: flex-start; gap: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="root">
+
+  <!-- ── SIDEBAR ── -->
+  <aside>
+    <div class="site-name">Isis Vargas</div>
+    <nav>
+      <a data-page="inicio" class="active">Inicio</a>
+      <a data-page="aluzy">Años Luz</a>
+      <a data-page="cyano">Cyanovoltáica</a>
+      <a data-page="portafolio">Portafolio y CV</a>
+      <a data-page="contacto">Contacto</a>
+    </nav>
+  </aside>
+
+  <!-- ── CONTENIDO ── -->
+  <main>
+
+    <!-- INICIO -->
+    <div class="page visible" id="page-inicio">
+      <div class="semblanza">
+        <p class="semblanza-nombre">Isis Vargas</p>
+        <p class="semblanza-origen">México, 1990</p>
+        <p>Bióloga y artista transdisciplinaria. Maestranda en Tecnología y Estética de las Artes Electrónicas.</p>
+        <p>En su investigación explora la relación entre algoritmos, sociedad y paisaje a partir del uso de datos, procesos materiales y medios experimentales, entendiendo la tecnología como una forma de mediación con el territorio y sus dinámicas.</p>
+        <p>Algunas participaciones: Microresidencia B.A.S.E, Tsonami 2026; Microbeca "Rhizome", 2025; Residencia "Wilderness" en Snowapple, Ciudad de México, 2025; Artista residente en el festival "Hello World" México, 2023; y "14 Bienal de La Habana", Cuba, 2022.</p>
+      </div>
+    </div>
+
+    <!-- AÑOS LUZ -->
+    <div class="page" id="page-aluzy">
+      <div class="project-layout" style="display:flex;">
+        <div class="col-images">
+          <div class="img-block">
+            <img src="gif1.gif" alt="Años Luz">
+          </div>
+          <div class="img-block">
+            <img src="img1.png" alt="Años Luz">
+          </div>
+          <div class="img-block">
+            <img src="img3.jpg" alt="Años Luz">
+          </div>
+          <div class="img-block">
+            <img src="img4.png" alt="Años Luz">
+          </div>
+        </div>
+        <div class="col-text">
+          <p class="project-label">Proyecto</p>
+          <h2 class="project-title">Años <em>Luz</em></h2>
+          <p class="project-year">2025 — en curso</p>
+          <div class="divider"></div>
+          <div class="project-text">
+            <p>El programa Voyager se aproxima a sus cincuenta años de operación mientras sus sistemas de energía llegan gradualmente al límite de funcionamiento. La comunicación con la Tierra continúa gracias a una serie de decisiones técnicas que han privilegiado algunos instrumentos y apagado otros para extender la misión durante el mayor tiempo posible. El final de esa comunicación forma parte del horizonte de este proyecto.</p>
+            <p>Durante estas cinco décadas el cielo también cambió. La órbita terrestre incorporó miles de satélites, infraestructuras militares, de telecomunicación, sistemas de observación y fragmentos en circulación. El cosmos dejó de ser el orden sagrado de las mitologías para convertirse en un territorio capitalizable y de disputa tecnológica.</p>
+            <p>El Voyager transporta uno de los archivos culturales más célebres de la exploración espacial. El Golden Record fue concebido como un mensaje capaz de representar a la humanidad ante una inteligencia desconocida; una representación que, sin embargo, resultó de un proceso de selección cerrado, liderado por Carl Sagan. Su equipo determinó la música, las lenguas, las imágenes y los conocimientos que hablarían en nombre del planeta. Cinco décadas después, las interrogantes siguen vigentes: ¿quién asume la autoridad para codificar la imagen de la humanidad?, ¿qué experiencias quedaron excluidas de ese archivo?, ¿qué otras epistemologías nunca tuvieron la posibilidad de abandonar la Tierra?</p>
+            <p>Esta investigación parte de ese hito histórico para proponer una contra-correspondencia con la misión. A través de una instalación de heliógrafos activados por el Sol, sostiene una comunicación especulativa con la sonda que revisa críticamente el archivo del Golden Record a la luz de las transformaciones ocurridas en la Tierra durante estas cinco décadas. El proyecto recupera la centralidad del Sol en la misión, donde originalmente operaba como el nodo de referencia en el mapa de púlsares para localizar el planeta, y lo sitúa ahora como el activador técnico de los dispositivos, convirtiéndolo en el medio para preguntarse cómo cambiaría ese mensaje si incorporara otras formas de conocimiento, visiones del mundo y tecnologías desarrolladas desde los márgenes de la narrativa dominante, ampliando las posibilidades de representación de la Tierra cincuenta años después.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CYANOVOLTÁICA -->
+    <div class="page" id="page-cyano">
+      <div class="project-layout" style="display:flex;">
+        <div class="col-images">
+          <div class="img-block">
+            <img src="gif2.gif" alt="Cyanovoltáica">
+          </div>
+          <div class="img-block">
+            <img src="img2.jpg" alt="Cyanovoltáica">
+          </div>
+          <div class="img-block">
+            <img src="img5.jpg" alt="Cyanovoltáica">
+          </div>
+        </div>
+        <div class="col-text">
+          <p class="project-label">Proyecto</p>
+          <h2 class="project-title">Cyano<em>voltáica</em></h2>
+          <p class="project-year">2022</p>
+          <div class="divider"></div>
+          <div class="project-text">
+            <p>Hace aproximadamente 2.900 millones de años, la radiación del Sol hizo posible una de las transformaciones más profundas en la historia de la Tierra. A través de la fotosíntesis, las cianobacterias comenzaron a convertir la energía solar en materia viva y a liberar oxígeno, modificando la composición de la atmósfera y creando las condiciones para la evolución de formas de vida que dependen de este elemento para su metabolismo.</p>
+            <p>En contraste, desde la Revolución Industrial el desarrollo tecnológico ha incrementado las concentraciones de CO₂ hasta niveles comparables con los de hace cerca de tres millones de años, mucho antes de la aparición del ser humano. La expansión de las infraestructuras digitales, impulsada por la extracción masiva de minerales, el crecimiento de los centros de datos y el consumo energético de las tecnologías de cómputo, ha profundizado esta crisis climática.</p>
+            <p>En este contexto, Cyanovoltaica reflexiona sobre las implicaciones ambientales y políticas de la economía emergente de la Web 3.0, sustentada en tecnologías blockchain. Aunque estos sistemas prometen modelos descentralizados de organización y valor, también dependen de infraestructuras computacionales con un elevado costo energético.</p>
+            <p>Como respuesta, desarrollamos una instalación híbrida, física y web, que sustituye esa lógica extractiva por una basada en la energía solar transformada por organismos vivos. La corriente eléctrica generada durante la fotosíntesis de una celda de cianobacterias alimenta un microcontrolador que ejecuta un algoritmo capaz de generar bloques en una blockchain. Cada bloque constituye una prueba del oxígeno liberado y funciona como un token cuyo valor se fundamenta en un proceso biológico impulsado por el Sol.</p>
+            <p>De este modo, la obra se apropia de la tecnología blockchain para invertir su lógica de funcionamiento. En lugar de depender de hardware altamente contaminante y de un consumo energético creciente, propone una blockchain autopoética sostenida por procesos fotosintéticos. Mientras la infraestructura que soporta criptomonedas como Bitcoin consume más energía que países enteros, Cyanovoltaica plantea un modelo simbólico donde la energía solar, mediada por las cianobacterias, sustenta una economía basada en el oxígeno, la cooperación interespecie y el cuidado de los sistemas vivos.</p>
+          </div>
+          <p class="collab-note">en colaboración con Mariana Paredes y José Guerrero para FLASH ACT, México–Unión Europea.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTAFOLIO Y CV -->
+    <div class="page" id="page-portafolio">
+      <div class="cv-top">
+        <span class="cv-top-label">Portafolio y CV</span>
+        <a href="Isis_Vargas_CV_2026.PDF" download class="cv-download">Descargar CV →</a>
+        <div class="pdf-nav">
+          <button class="pdf-btn" id="pdf-prev">←</button>
+          <span class="pdf-page-info"><span id="pdf-current">1</span> / <span id="pdf-total">—</span></span>
+          <button class="pdf-btn" id="pdf-next">→</button>
+        </div>
+      </div>
+      <div class="pdf-viewer">
+        <canvas id="pdf-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- CONTACTO -->
+    <div class="page" id="page-contacto">
+      <div class="contacto-inner">
+        <div class="contacto-firma">
+          <img src="FIRMA.GIF" alt="Firma Isis Vargas">
+        </div>
+        <div class="contacto-links">
+          <div class="contacto-row">
+            <a href="https://the-pale-blue-pixel.github.io/Hiper_Archivo/" target="_blank" class="contacto-value">Hiper Archivo</a>
+          </div>
+          <div class="contacto-row">
+            <a href="mailto:1sis.v4rgas@gmail.com" class="contacto-value">1sis.v4rgas@gmail.com</a>
+          </div>
+          <div class="contacto-row">
+            <a href="https://instagram.com/_pale_blue_pixel_" target="_blank" class="contacto-value">_pale_blue_pixel_</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  // ── NAVEGACIÓN SPA ──
+  const links = document.querySelectorAll('nav a');
+  const pages = document.querySelectorAll('.page');
+
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      const target = link.dataset.page;
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+      pages.forEach(p => {
+        p.classList.remove('visible');
+        p.style.display = 'none';
+      });
+      const page = document.getElementById('page-' + target);
+      if (page) {
+        page.style.display = 'flex';
+        page.classList.add('visible');
+        page.querySelectorAll('.col-images, .col-text').forEach(el => el.scrollTop = 0);
+        page.scrollTop = 0;
+        if (target === 'portafolio') initPDF();
+      }
+    });
+  });
+
+  pages.forEach(p => {
+    if (!p.classList.contains('visible')) p.style.display = 'none';
+  });
+
+  // ── PDF.JS VISOR ──
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  let pdfDoc = null;
+  let currentPage = 1;
+  let pdfLoaded = false;
+  const canvas = document.getElementById('pdf-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function getViewer() { return document.querySelector('.pdf-viewer'); }
+
+  function renderPage(num) {
+    pdfDoc.getPage(num).then(page => {
+      const viewer = getViewer();
+      const availW = viewer.clientWidth - 32;
+      const availH = viewer.clientHeight - 32;
+      const vp0 = page.getViewport({ scale: 1 });
+      const scaleW = availW / vp0.width;
+      const scaleH = availH / vp0.height;
+      const scale = Math.min(scaleW, scaleH);
+      const vp = page.getViewport({ scale });
+      canvas.width = vp.width;
+      canvas.height = vp.height;
+      page.render({ canvasContext: ctx, viewport: vp });
+      document.getElementById('pdf-current').textContent = num;
+    });
+  }
+
+  function initPDF() {
+    if (pdfLoaded) { renderPage(currentPage); return; }
+    pdfjsLib.getDocument('Isis_vargas_Portafolio_2026.pdf').promise.then(doc => {
+      pdfDoc = doc;
+      pdfLoaded = true;
+      document.getElementById('pdf-total').textContent = doc.numPages;
+      renderPage(currentPage);
+    });
+  }
+
+  document.getElementById('pdf-prev').addEventListener('click', () => {
+    if (!pdfDoc || currentPage <= 1) return;
+    currentPage--;
+    renderPage(currentPage);
+  });
+
+  document.getElementById('pdf-next').addEventListener('click', () => {
+    if (!pdfDoc || currentPage >= pdfDoc.numPages) return;
+    currentPage++;
+    renderPage(currentPage);
+  });
+
+  window.addEventListener('keydown', e => {
+    const portafolio = document.getElementById('page-portafolio');
+    if (!portafolio.classList.contains('visible')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      if (pdfDoc && currentPage < pdfDoc.numPages) { currentPage++; renderPage(currentPage); }
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      if (pdfDoc && currentPage > 1) { currentPage--; renderPage(currentPage); }
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (pdfDoc) renderPage(currentPage);
+  });
+</script>
+</body>
+</html>
